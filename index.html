@@ -7,180 +7,14 @@
 <meta name="color-scheme" content="light dark">
 <title>Shady</title>
 <link rel="icon" href="icon.png" type="image/x-icon">
-<meta name="description" content="Shady’s home card: a self-taught dev’s Git repositories, interests and where to find them.">
+<meta name="description" content="Shady's home card: interests, current status, and where to find them.">
 <script>
 try{const t=localStorage.getItem("shady-theme");if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-    .retro-spotify {
-  border: 1px solid var(--ink);
-  background: var(--paper);
-  color: var(--ink);
-  padding: 8px;
-  margin-top: 16px;
-  box-shadow:2px 2px 0 rgba(0,0,0,.15);
-}
-
-
-.retro-spotify-body {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  font-size:13px;
-}
-
-.retro-spotify-body img {
-  width: 48px;
-  height: 48px;
-  border: 1px solid var(--ink);
-  object-fit: cover;
-  image-rendering:auto;
-  background:#000;
-}
-
-.retro-spotify-info {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  font-size: 13px;
-  gap:2px;
-}
-
-.retro-spotify-track {
-  display: block;
-  font-weight: 700;
-  color: inherit;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
-  overflow-wrap: anywhere;
-}
-
-.retro-spotify-artist {
-  font-size: 12px;
-  opacity: 0.75;
-  overflow-wrap: anywhere;
-}
-:root{color-scheme:light;--paper:#fff;--ink:#000;--frame:#fff;--desk:#bfbfbf;--desk2:#a8a8a8;--shadow:#000;--stripe:#000;--win-shadow:2px 2px 0 #000;--pix:"Pixelify Sans","Geneva","Chicago","Charcoal","Monaco",ui-monospace,Menlo,monospace}
-html[data-theme=dark]{color-scheme:dark;--paper:#101010;--ink:#f2f2f2;--frame:#101010;--desk:#242424;--desk2:#181818;--shadow:#000;--stripe:#f2f2f2;--win-shadow:2px 2px 0 #000}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;min-height:100vh;background:repeating-conic-gradient(var(--desk) 0% 25%,var(--desk2) 0% 50%) 0 0/4px 4px;color:var(--ink);font:400 16px/1.45 var(--pix);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:none;font-smooth:never}
-a{color:inherit}
-::selection{background:var(--ink);color:var(--paper)}
-:focus-visible{outline:2px dotted var(--ink);outline-offset:2px}
-.strip a:focus-visible{outline-color:var(--paper)}
-.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.skip{position:fixed;top:-80px;left:12px;z-index:120;padding:8px 12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:700 14px/1 var(--pix);text-decoration:none;box-shadow:2px 2px 0 var(--shadow)}
-.skip:focus{top:12px}
-.fireflies{display:none;position:fixed;inset:0;z-index:1;pointer-events:none}
-html[data-theme=dark] .fireflies{display:block}
-.fireflies i{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.35);opacity:.35;animation:blink calc(var(--d,9s)*.5) steps(1) infinite}
-@keyframes blink{50%{opacity:1}}
-.desk{position:relative;z-index:2;display:grid;justify-items:center;align-content:start;gap:20px;min-height:100vh;min-height:100dvh;padding:calc(env(safe-area-inset-top,0px) + 24px) 12px calc(env(safe-area-inset-bottom,0px) + 36px)}
-.win{width:min(760px,100%);background:var(--frame);border:2px solid var(--ink);border-radius:0;overflow:hidden;box-shadow:2px 2px 0 var(--shadow),4px 4px 0 rgba(0,0,0,.08)}
-.tbar{display:grid;grid-template-columns:18px 1fr 24px;align-items:center;gap:8px;height:30px;padding:0 6px;background:var(--paper);border-bottom:2px solid var(--ink)}
-.ttl{display:flex;align-items:center;gap:8px;margin:0;color:var(--ink);font:700 14px/1 var(--pix);white-space:nowrap;letter-spacing:.01em}
-.ttl::before,.ttl::after{content:"";flex:1;height:12px;background:repeating-linear-gradient(to bottom,var(--stripe) 0 1px,transparent 1px 3px)}
-.close{width:13px;height:13px;border:1px solid var(--ink);background:var(--paper);box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 rgba(0,0,0,.3)}
-.lamp{display:grid;place-items:center;width:20px;height:20px;padding:0;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 rgba(0,0,0,.25)}
-.lamp .ic{width:12px;height:12px;stroke-width:2}
-html[data-theme=dark] .lamp .moon,html:not([data-theme=dark]) .lamp .sun{display:none}
-@media (hover:hover){.lamp:hover,.lamp:active{background:var(--ink);color:var(--paper);box-shadow:none}}
-.body{display:grid;gap:10px;padding:10px;min-width:0;background:var(--paper)}
-.tile{--a:var(--paper);--b:var(--ink);background:var(--a);color:var(--b);border:1px solid var(--ink);border-radius:0;box-shadow:none}
-.fig{position:relative;display:grid;place-items:center;padding:14px;background:repeating-linear-gradient(45deg,var(--paper) 0 2px,#e9e9e9 2px 4px)}
-html[data-theme=dark] .fig{background:repeating-linear-gradient(45deg,var(--paper) 0 2px,#1a1a1a 2px 4px)}
-.sprite{display:block;margin:0;padding:4px;border:1px solid var(--ink);appearance:none;-webkit-appearance:none;touch-action:manipulation;background:conic-gradient(var(--ink) 25%,var(--paper) 0 50%,var(--ink) 0 75%,var(--paper) 0) 0 0/2px 2px;cursor:pointer;box-shadow:2px 2px 0 var(--shadow)}
-.pic{display:block;padding:10px 16px;background:var(--paper);border:1px solid var(--ink)}
-.sprite img{display:block;width:120px;height:300px;image-rendering:pixelated}
-.say{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:max-content;max-width:150px;padding:7px 9px;background:var(--paper);color:var(--ink);border:1px solid var(--ink);border-radius:0;box-shadow:2px 2px 0 var(--shadow);font:600 14px/1.15 var(--pix);text-align:center}
-.intro{display:grid;align-content:center;padding:22px 20px}
-.ruled{border-block:2px solid var(--ink);padding:12px 0}
-h1{margin:0;font:700 clamp(48px,12vw,72px)/.95 var(--pix);letter-spacing:-.02em}
-.intro p{margin:16px 0 0;font-size:17px;line-height:1.45}
-.intro p span{display:block;text-wrap:balance}
-.intro p span+span{margin-top:6px}
-.strip{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.strip a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 8px;font:600 16px/1 var(--pix);text-decoration:none;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 rgba(0,0,0,.2)}
-html[data-theme=dark] .strip a{box-shadow:inset 1px 1px 0 rgba(255,255,255,.15),inset -1px -1px 0 rgba(0,0,0,.5)}
-.strip a:active,.go:active{--a:var(--ink);--b:var(--paper);box-shadow:none}
-@media (hover:hover){.strip a:hover{--a:var(--ink);--b:var(--paper);box-shadow:none}.go:hover{background:var(--paper);color:var(--ink)}}
-.grid{display:grid;gap:10px}
-.card{padding:18px 16px}
-.card h3{margin:0 0 6px;font:700 21px/1.2 var(--pix)}
-.card p{margin:0 0 16px}
-.go{display:inline-block;padding:8px 14px;border:2px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink);font:700 14px/1 var(--pix);text-decoration:none;box-shadow:2px 2px 0 var(--ink)}
-@media (hover:hover){.go:hover{background:var(--ink);color:var(--paper)}}
-.go:active{background:var(--ink);color:var(--paper);box-shadow:1px 1px 0 var(--ink);transform:translate(1px,1px)}
-.jump{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 2px 0;border-top:1px solid var(--ink);font:600 14px/1 var(--pix)}
-.jump span{font-weight:400;opacity:.6}
-.jump a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-@media (hover:hover){.jump a:hover{background:var(--ink);color:var(--paper);text-decoration:none}}
-.shelf{display:grid;gap:10px;min-width:0}
-.tabs{display:flex;min-width:0;gap:4px;overflow-x:auto;padding:0 2px;scrollbar-color:var(--ink) transparent;align-items:flex-end}
-.tab{flex:none;appearance:none;-webkit-appearance:none;padding:8px 10px;border:2px solid var(--ink);border-radius:6px 6px 0 0;background:#e7e7e7;color:var(--ink);font:700 14px/1 var(--pix);cursor:pointer;white-space:nowrap;box-shadow:inset 1px 1px 0 #fff;margin-bottom:-2px}
-html[data-theme=dark] .tab{background:#2a2a2a;box-shadow:inset 1px 1px 0 rgba(255,255,255,.1)}
-.tab[aria-selected=true]{background:var(--paper);color:var(--ink);position:relative;z-index:1}
-.tab .n{margin-left:4px;font-weight:400;opacity:.7}
-.panel{display:none;padding:14px 14px 10px;border-radius:0 0 2px 2px}
-.panel.is-active{display:block}
-.catalog{margin:0;padding-left:1.4em;columns:1;column-gap:24px}
-.catalog li{break-inside:avoid;margin:0 0 6px;font-size:15px;line-height:1.35}
-.catalog li::marker{font-size:.85em}
-.catalog em{margin-left:4px;font-style:normal;font-size:12px;opacity:.55}
-.shelf-note{margin:0;font-size:13px;opacity:.7;padding:0 2px}
-.wall{display:grid;gap:12px;min-width:0}
-.wall>*{min-width:0}
-.wall-copy{display:flex;flex-direction:column;justify-content:center;padding:20px;background:repeating-linear-gradient(180deg,var(--paper) 0 3px,rgba(0,0,0,.025) 3px 4px)}
-html[data-theme=dark] .wall-copy{background:repeating-linear-gradient(180deg,var(--paper) 0 3px,rgba(255,255,255,.03) 3px 4px)}
-.wall-copy h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:700 22px/1.2 var(--pix)}
-.wall-copy p{margin:0 0 14px;font-size:15px;max-width:28em}
-.rain{width:14px;height:15px;image-rendering:pixelated}
-.blinkies,.stamps,.button-wall{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px}
-.blinkies img{display:block;height:20px;width:auto;image-rendering:pixelated}
-.stamps img{display:block;height:56px;width:auto;max-width:100%;image-rendering:pixelated;border:1px solid var(--ink);background:#fff}
-.wall-buttons{padding:16px;min-width:0}
-.wall-buttons h3{margin:0 0 4px;font:700 19px/1.2 var(--pix)}
-.wall-buttons p{margin:0 0 12px;font-size:13px;opacity:.7}
-.button-wall{padding:10px;border:1px solid var(--ink);background:repeating-conic-gradient(#efefef 0% 25%,#fff 0% 50%) 0 0/4px 4px;align-content:flex-start}
-html[data-theme=dark] .button-wall{background:repeating-conic-gradient(#1a1a1a 0% 25%,#141414 0% 50%) 0 0/4px 4px}
-.button-wall img{flex:0 0 auto;display:block;height:31px;width:auto;max-width:100%;image-rendering:pixelated;border:1px solid rgba(0,0,0,.2);background:#fff}
-html[data-theme=dark] .button-wall img{border-color:rgba(255,255,255,.18)}
-@media (hover:hover){.button-wall img:hover{transform:translateY(-1px);box-shadow:1px 1px 0 rgba(0,0,0,.35)}}
-footer{color:var(--ink);font:400 14px var(--pix);opacity:.75}
-footer a{text-underline-offset:3px;text-decoration-thickness:1px}
-@media (min-width:640px){.strip{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:1fr 1fr}.catalog{columns:2}}
-@media (min-width:720px){.about{grid-template-columns:auto 1fr}.sprite img{width:160px;height:400px}@keyframes bob{50%{transform:translateY(-4px)}}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sprite img,.fireflies i{animation:none!important}}
-
-.desk{justify-items:stretch;grid-template-columns:minmax(0,1fr);width:100%;max-width:1200px;margin:0 auto}
-.win{width:auto;min-width:0;display:flex;flex-direction:column}
-.body{flex:1;align-content:start}
-.retro-spotify{margin-top:0}
-.nav-list,.w-social .strip{grid-template-columns:1fr}
-.w-social .strip{grid-template-columns:1fr 1fr}
-.w-social .strip a{min-width:0;gap:6px;padding:12px 4px;font-size:15px}
-.nav-list a{justify-content:flex-start;padding:12px 14px}
-.log{padding:10px;font-size:13px;line-height:1.35}
-.log b{display:block;margin-bottom:4px;font:700 14px/1 var(--pix)}
-.preview{display:grid;place-items:center;margin-bottom:10px;padding:10px;border:1px solid var(--ink);background:repeating-linear-gradient(45deg,var(--paper) 0 2px,#e9e9e9 2px 4px)}
-html[data-theme=dark] .preview{background:repeating-linear-gradient(45deg,var(--paper) 0 2px,#1a1a1a 2px 4px)}
-.preview img{display:block;width:88px;height:31px;image-rendering:pixelated}
-textarea{display:block;width:100%;margin:0 0 10px;padding:8px;border:1px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);font:400 13px/1.35 var(--pix);resize:none}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-footer{grid-column:1/-1;text-align:center}
-@media (min-width:640px){.desk{grid-template-columns:repeat(2,minmax(0,1fr))}.w-about,.w-interests,.w-repos,.w-stickers,.w-stamps{grid-column:1/-1}}
-@media (min-width:720px){.wall{grid-template-columns:260px 1fr}}
-@media (min-width:960px){.desk{grid-template-columns:repeat(12,minmax(0,1fr))}.w-about{grid-column:1/9;grid-row:1/3}.w-nav{grid-column:9/13;grid-row:1}.w-now{grid-column:9/13;grid-row:2}.w-interests{grid-column:1/8}.w-repos{grid-column:8/13}.w-stickers{grid-column:1/-1}.w-social{grid-column:1/5}.w-link{grid-column:5/9}.w-stamps{grid-column:9/13}}
-.desk{padding-top:calc(env(safe-area-inset-top,0px) + 24px)}html{scroll-padding-top:16px}.skip:focus{top:12px}.fireflies{inset:0}
-.tbar{grid-template-columns:24px 1fr 24px;height:28px;background:var(--paper);border-bottom:2px solid var(--ink)}.ttl{justify-content:center;text-align:center;font:700 16px/1 var(--pix);letter-spacing:0}.ttl::before,.ttl::after{content:none;display:none}.close{justify-self:start}.lamp{justify-self:end}
-.ttl{grid-column:2}.lamp{grid-column:3}
-</style>
-<noscript><style>.tabs{display:none}.panel{display:block!important}</style></noscript>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -191,7 +25,7 @@ footer{grid-column:1/-1;text-align:center}
 <symbol id="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
 <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 </defs></svg>
-<a class="skip" href="#interests">Skip to interests</a>
+<a class="skip" href="#content">Skip to content</a>
 <div class="fireflies" aria-hidden="true">
  <i style="--x:6%;--y:18%;--dx:52px;--dy:-30px;--d:9s"></i>
  <i style="--x:18%;--y:72%;--dx:-38px;--dy:-58px;--d:12s"></i>
@@ -202,242 +36,67 @@ footer{grid-column:1/-1;text-align:center}
  <i style="--x:81%;--y:28%;--dx:40px;--dy:38px;--d:8s"></i>
  <i style="--x:92%;--y:76%;--dx:-36px;--dy:-50px;--d:15s"></i>
 </div>
-
 <main class="desk" id="top">
-<section class="win w-about" aria-labelledby="about-t">
- <div class="tbar"><h2 class="ttl" id="about-t">About Shady</h2><button class="lamp" id="lamp" type="button" aria-pressed="false" aria-label="Turn off the lights"><svg class="ic moon" aria-hidden="true"><use href="#moon"/></svg><svg class="ic sun" aria-hidden="true"><use href="#sun"/></svg></button></div>
- <div class="body about"><div class="tile fig"><button class="sprite" id="fig" aria-label="Say hi to the pixel figure"><span class="pic"><img src="Pixel-shady.png" alt="Pixel art figure of Shady"></span></button><div class="say" id="say" hidden></div></div>
-  <div class="tile intro">
-    <div class="ruled"><h1>Shady</h1></div>
-    <p><span>Self-taught dev.</span><span>Bridging the gap between visual art and logic.</span></p>
-  </div></div>
+<section class="win" aria-labelledby="nav-t">
+ <div class="tbar"><h2 class="ttl" id="nav-t">Pages</h2></div>
+ <div class="body"><nav class="site-nav" aria-label="Main pages">
+  <a href="index.html" aria-current="page">Home / Status</a>
+  <a href="manga-tv.html">Manga / TV</a>
+  <a href="games.html">Games</a>
+  <a href="music.html">Music</a>
+  <a href="blog.html">Blog</a>
+ </nav></div>
 </section>
-<section class="win w-nav" id="sitemap" aria-labelledby="nav-t">
- <div class="tbar"><h2 class="ttl" id="nav-t">Sitemap</h2></div>
- <div class="body"><nav class="strip nav-list" aria-label="Page sections"><a class="tile" href="#top">About me</a><a class="tile" href="#repos">Repos</a><a class="tile" href="#interests">Interests</a><a class="tile" href="#stickers">Stickers</a></nav></div>
+<section class="win" id="content" aria-labelledby="about-t">
+ <div class="tbar"><i class="close" aria-hidden="true"></i><h2 class="ttl" id="about-t">About Shady</h2><button class="lamp" id="lamp" type="button" aria-pressed="false" aria-label="Turn off the lights"><svg class="ic moon" aria-hidden="true"><use href="#moon"/></svg><svg class="ic sun" aria-hidden="true"><use href="#sun"/></svg></button></div>
+ <div class="body">
+  <div class="tile fig"><button class="sprite" id="fig" aria-label="Say hi to the pixel figure"><span class="pic"><img src="Pixel-shady.png" alt="Pixel art figure of Shady"></span></button><div class="say" id="say" hidden></div></div>
+  <div class="tile intro">
+   <div class="ruled"><h1>Shady</h1></div>
+   <p><span>Self-taught dev.</span><span>Bridging the gap between visual art and logic.</span></p>
+  </div>
+ </div>
+</section>
+<section class="win" aria-labelledby="status-t">
+ <div class="tbar"><h2 class="ttl" id="status-t">Interest and Current Status</h2></div>
+ <div class="body">
+  <div class="tile" style="padding:18px">
+   <p class="page-lead">Interests: visual art, code, manga/anime, films, and games. This is the little home base for what I'm into and what I'm doing now.</p>
+   <ul class="status-list" style="margin-top:12px">
+    <li><b>Current status:</b> building small web/game projects and tuning this site.</li>
+    <li><b>Watching/reading:</b> see the Manga / TV page.</li>
+    <li><b>Playing:</b> see the Games page.</li>
+    <li><b>Writing:</b> occasional notes on the Blog page.</li>
+   </ul>
+  </div>
+ </div>
 </section>
 <section class="win w-now" aria-labelledby="now-t">
  <div class="tbar"><h2 class="ttl" id="now-t">&#9834; Playing</h2></div>
  <div class="body"><div id="spotify-widget" class="retro-spotify">
-     <div id="spotify-content" class="retro-spotify-body" aria-live="polite">
-      <span>Not playing anything right now</span>
-     </div>
-    </div></div>
+  <div id="spotify-content" class="retro-spotify-body" aria-live="polite"><span>Not playing anything right now</span></div>
+ </div></div>
 </section>
-<section class="win w-interests" id="interests" aria-labelledby="interests-t">
- <div class="tbar"><h2 class="ttl" id="interests-t">Interests</h2></div>
- <div class="body"><div class="shelf">
-<div class="tabs" role="tablist" aria-label="Interest shelves">
-     <button class="tab" id="tab-anime" role="tab" aria-selected="true" aria-controls="panel-anime" tabindex="0">Manga &amp; Anime <span class="n">26</span></button>
-     <button class="tab" id="tab-films" role="tab" aria-selected="false" aria-controls="panel-films" tabindex="-1">Films &amp; TV <span class="n">42</span></button>
-     <button class="tab" id="tab-games" role="tab" aria-selected="false" aria-controls="panel-games" tabindex="-1">Games <span class="n">14</span></button>
-    </div>
-<article class="tile panel is-active" id="panel-anime" role="tabpanel" aria-labelledby="tab-anime" tabindex="0">
-     <ol class="catalog">
-      <li>One Piece</li>
-      <li>Tokyo Ghoul</li>
-      <li>Nana</li>
-      <li>Berserk</li>
-      <li>Vagabond</li>
-      <li>One Punch Man</li>
-      <li>Uzumaki</li>
-      <li>Junji Ito Collection</li>
-      <li>Perfect Blue</li>
-      <li>Cyberpunk</li>
-      <li>Naruto</li>
-      <li>Attack on Titan</li>
-      <li>No Longer Human</li>
-      <li>Death Note</li>
-      <li>Monster</li>
-      <li>Chainsaw Man</li>
-      <li>Billy Bat</li>
-      <li>Homunculus</li>
-      <li>Akira</li>
-      <li>Evangelion</li>
-      <li>20th Century Boys</li>
-      <li>Parasyte</li>
-      <li>Code Geass</li>
-      <li>Grave of the Fireflies</li>
-      <li>Steins;Gate</li>
-      <li>JoJo’s Bizarre Adventure</li>
-     </ol>
-    </article>
-<article class="tile panel" id="panel-films" role="tabpanel" aria-labelledby="tab-films" tabindex="0" hidden>
-     <ol class="catalog">
-      <li>Breaking Bad</li>
-      <li>Blade Runner 2049</li>
-      <li>Fight Club</li>
-      <li>Better Call Saul</li>
-      <li>Dead Poets Society</li>
-      <li>Twilight</li>
-      <li>The Son</li>
-      <li>BoJack Horseman</li>
-      <li>The Boys</li>
-      <li>Flipped</li>
-      <li>Pride &amp; Prejudice</li>
-      <li>Black Swan</li>
-      <li>Iron Man</li>
-      <li>City of Angels</li>
-      <li>Kingdom of Heaven</li>
-      <li>Drive</li>
-      <li>Mile and Kicks</li>
-      <li>Oppenheimer</li>
-      <li>Diary of a Wimpy Kid</li>
-      <li>The Dark Knight</li>
-      <li>La La Land</li>
-      <li>The Notebook <em>meh</em></li>
-      <li>Chernobyl</li>
-      <li>Invincible</li>
-      <li>Dexter</li>
-      <li>Detachment</li>
-      <li>Taxi Driver</li>
-      <li>Donnie Darko</li>
-      <li>Mr. Robot</li>
-      <li>A Walk to Remember</li>
-      <li>Joker</li>
-      <li>Spider-Man: Across the Spider-Verse</li>
-      <li>Inglourious Basterds</li>
-      <li>Supernatural</li>
-      <li>Iris</li>
-      <li>Arcane</li>
-      <li>Whiplash</li>
-      <li>Resident Evil</li>
-      <li>The Devil Wears Prada</li>
-      <li>Tom and Jerry Meet Sherlock Holmes</li>
-      <li>Weapons</li>
-      <li>Inception</li>
-     </ol>
-    </article>
-<article class="tile panel" id="panel-games" role="tabpanel" aria-labelledby="tab-games" tabindex="0" hidden>
-     <ol class="catalog">
-      <li>Clash of Clans</li>
-      <li>Clash Royale</li>
-      <li>Cyberpunk 2077</li>
-      <li>Red Dead Redemption 2</li>
-      <li>Red Dead Redemption</li>
-      <li>Resident Evil 4 Remake</li>
-      <li>Dark Souls</li>
-      <li>Dark Souls III</li>
-      <li>Elden Ring</li>
-      <li>Bloodborne</li>
-      <li>Silent Hill 2</li>
-      <li>Silent Hill f</li>
-      <li>Forza Horizon 4</li>
-      <li>Forza Horizon 5</li>
-     </ol>
-    </article>
-<p class="shelf-note">A running shelf of stories, worlds and comfort media.</p>
-</div></div>
-</section>
-<section class="win w-repos" id="repos" aria-labelledby="repos-t">
+<section class="win" id="repos" aria-labelledby="repos-t">
  <div class="tbar"><h2 class="ttl" id="repos-t">Git Repository</h2></div>
  <div class="body"><div class="grid">
-<article class="tile card"><h3>Runner.py</h3><p>Luffy running game using basic pygame library.</p><a class="go" href="https://github.com/perfectlysady/pyPirate" target="_blank" rel="noopener">Open repo</a></article>
-<article class="tile card"><h3>My Dot Files</h3><p>My customized grey themed dot files.</p><a class="go" href="https://github.com/perfectlysady/my-dot-file" target="_blank" rel="noopener">Open repo</a></article>
-<article class="tile card"><h3>Jarvis</h3><p>Basic assistant for windows and Linux.</p><a class="go" href="https://github.com/perfectlysady/jarvis" target="_blank" rel="noopener">Open repo</a></article>
-<article class="tile card"><h3>Terminal Spotify</h3><p>Use Spotify in the terminal.</p><a class="go" href="https://github.com/perfectlysady/lazyspotify" target="_blank" rel="noopener">Open repo</a></article>
-</div></div>
-</section>
-<section class="win w-stickers" id="stickers" aria-labelledby="stickers-t">
- <div class="tbar"><h2 class="ttl" id="stickers-t">Sticker Wall</h2></div>
- <div class="body"><div class="wall">
-<div class="tile wall-copy">
- <h3><img class="rain" src="gif/raincloudpix.png" alt="" width="14" height="15" loading="lazy" decoding="async"> Sticker wall</h3>
- <p>A few keepsakes from the old web: buttons, blinkies and small pixel things I keep around.</p>
- <div class="blinkies" role="group" aria-label="Blinkies">
-      <img src="gif/kindcomputer.gif" alt="" width="150" height="20" loading="lazy" decoding="async">
-      <img src="gif/manytabs.gif" alt="" width="150" height="20" loading="lazy" decoding="async">
-      <img src="gif/netfriends.gif" alt="" width="150" height="20" loading="lazy" decoding="async">
-      <img src="gif/glasses.gif" alt="" width="150" height="20" loading="lazy" decoding="async">
-     </div>
-</div>
-<div class="tile wall-buttons">
- <h3>Button wall</h3>
- <p>A full collection of little web buttons, all on display.</p>
- <div class="button-wall" role="group" aria-label="Collected web buttons">
-      <img src="gif/169v89.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/1a7xok.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/30txkz.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/47wijf.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/5tv405.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/7GqBkhE.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/9jniiu.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/b2zbqt.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/b68qlz.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/banner.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/btn.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/cherrysplat-btn.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/ezgif-2eaec79c755be8.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/f6t3bv.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/g2vd45.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/g5t1i3.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/hellstarares.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/i2b95g.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/kyrn0vlinkmebtn.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/linkbutton.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/lrega8.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/lydelsbutton.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/meowcammi.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/np4tqr.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/u2t9c6.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/ua9uub.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/uf8rxc.gif" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/z6oy9b.gif" alt="" width="88" height="33" loading="lazy" decoding="async">
-      <img src="gif/vickybuttononline.gif" alt="" width="142" height="70" loading="lazy" decoding="async">
-      <img src="gif/wizardhellbutton.png" alt="" width="264" height="93" loading="lazy" decoding="async">
-      <img src="gif/template-1.png" alt="" width="114" height="40" loading="lazy" decoding="async">
-      <img src="gif/5d24zn.png" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/52m0r2.png" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/647raa.png" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/button-FINAL-UM_0001.png" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/cherrymocha.png" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/h6gccq.png" alt="" width="90" height="33" loading="lazy" decoding="async">
-      <img src="gif/momoa_button.png" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/nowbutton.png" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/star_thorns_button.png" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/t4rql2.png" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/urq9mo.png" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/veg0g9.png" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/vgu9hb.png" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/vltthb.png" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/weg1g0.png" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/wok80k.png" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/zbzoyb.png" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/du91wu.jpg" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/qtrzcj.jpg" alt="" width="88" height="31" loading="lazy" decoding="async">
-      <img src="gif/z11cju.jpg" alt="" width="88" height="31" loading="lazy" decoding="async">
-     </div>
-</div>
-</div></div>
+  <article class="tile card"><h3>Runner.py</h3><p>Luffy running game using basic pygame library.</p><a class="go" href="https://github.com/perfectlysady/pyPirate" target="_blank" rel="noopener">Open repo</a></article>
+  <article class="tile card"><h3>My Dot Files</h3><p>My customized grey themed dot files.</p><a class="go" href="https://github.com/perfectlysady/my-dot-file" target="_blank" rel="noopener">Open repo</a></article>
+  <article class="tile card"><h3>Jarvis</h3><p>Basic assistant for windows and Linux.</p><a class="go" href="https://github.com/perfectlysady/jarvis" target="_blank" rel="noopener">Open repo</a></article>
+  <article class="tile card"><h3>Terminal Spotify</h3><p>Use Spotify in the terminal.</p><a class="go" href="https://github.com/perfectlysady/lazyspotify" target="_blank" rel="noopener">Open repo</a></article>
+ </div></div>
 </section>
 <section class="win w-social" aria-labelledby="social-t">
  <div class="tbar"><h2 class="ttl" id="social-t">Social Links</h2></div>
  <div class="body"><nav class="strip" aria-label="Social">
-    <a class="tile" href="https://github.com/perfectlysady" target="_blank" rel="noopener"><svg class="ic"><use href="#g"/></svg>GitHub</a>
-    <a class="tile" href="https://www.instagram.com/perfectlysady" target="_blank" rel="noopener"><svg class="ic"><use href="#i"/></svg>Instagram</a>
-    <a class="tile" href="https://www.pinterest.com/perfectlysady" target="_blank" rel="noopener"><svg class="ic"><use href="#p"/></svg>Pinterest</a>
-    <a class="tile" href="https://open.spotify.com/user/31tn2l736yukwg5yxsxyidazdg6y" target="_blank" rel="noopener"><svg class="ic"><use href="#s"/></svg>Spotify</a>
-   </nav></div>
-</section>
-<section class="win w-stamps" aria-labelledby="stamps-t">
- <div class="tbar"><h2 class="ttl" id="stamps-t">Stamps</h2></div>
- <div class="body"><div class="tile wall-buttons">
- <p>Badges from shows and the coding trenches.</p>
- <div class="stamps" role="group" aria-label="Stamps and show badges">
-      <img src="gif/shows-spn5.gif" alt="" width="99" height="56" loading="lazy" decoding="async">
-      <img src="gif/shows-spn122.gif" alt="" width="99" height="56" loading="lazy" decoding="async">
-      <img src="gif/shows-house-MD4.gif" alt="" width="100" height="56" loading="lazy" decoding="async">
-      <img src="gif/shows-spn265.png" alt="" width="250" height="141" loading="lazy" decoding="async">
-      <img src="gif/isuckatcodingstamp.png" alt="" width="99" height="56" loading="lazy" decoding="async">
-      <img src="gif/stamp-grey-image01.png" alt="" width="99" height="56" loading="lazy" decoding="async">
-      <img src="gif/hell.png" alt="" width="99" height="56" loading="lazy" decoding="async">
-      <img src="gif/unknown-(50).png" alt="" width="99" height="56" loading="lazy" decoding="async">
-     </div>
-</div></div>
+  <a class="tile" href="https://github.com/perfectlysady" target="_blank" rel="noopener"><svg class="ic"><use href="#g"/></svg>GitHub</a>
+  <a class="tile" href="https://www.instagram.com/perfectlysady" target="_blank" rel="noopener"><svg class="ic"><use href="#i"/></svg>Instagram</a>
+  <a class="tile" href="https://www.pinterest.com/perfectlysady" target="_blank" rel="noopener"><svg class="ic"><use href="#p"/></svg>Pinterest</a>
+  <a class="tile" href="https://open.spotify.com/user/31tn2l736yukwg5yxsxyidazdg6y" target="_blank" rel="noopener"><svg class="ic"><use href="#s"/></svg>Spotify</a>
+ </nav></div>
 </section>
  <footer>&copy; 2026 Shady &middot; <a href="#top">back to top &uarr;</a></footer>
 </main>
-
 <script src="script.js" defer></script>
 </body>
 </html>
