@@ -1,0 +1,43 @@
+// onionring.js is made up of four files - onionring-widget.js, onionring-index.js, onionring-variables.js (this one!), and onionring.css
+// it's licensed under the cooperative non-violent license (CNPL) v4+ (https://thufie.lain.haus/NPL.html)
+// it was originally made by joey + mord of allium (蒜) house, last updated 2020-11-24
+
+// === ONIONRING-VARIABLES ===
+//this file contains the stuff you edit to set up your specific webring
+
+//the full URLs of all the sites in the ring
+var WIMSEsites = [
+{name: "theo", link: 'https://library-of-cornerstones.neocities.org', redirect:"javascript:void(0)", open:"https://file.garden/ZivVUgQoJTlsDAWI/MY%20TIN%20open.png", closed:"https://file.garden/ZivVUgQoJTlsDAWI/MY%20TIN%20closed.png"},
+{name: "plumes", link: 'https://plumeslegumes.neocities.org', redirect:"javascript:void(0)", open:"https://plumeslegumes.neocities.org/tin-open.png", closed:"https://plumeslegumes.neocities.org/tin-closed.png"},
+{name: 'Unstandardized', link: 'https://unstandardized.neocities.org/shrines/tin_wallet/', redirect: 'javascript:void(0)', open: 'https://unstandardized.neocities.org/webrings/tin_wallet/tin-open-horizontal.png', closed: 'https://unstandardized.neocities.org/webrings/tin_wallet/tin-closed-horizontal.png'},
+{name: 'Rabbit', link: 'https://rabbitnet.neocities.org/', redirect: 'javascript:void(0)', open: 'https://rabbitnet.neocities.org/webrings/tin-open-horizontal.png', closed: 'https://rabbitnet.neocities.org/webrings/tin-closed-horizontal.png'},
+{name: 'mora', link: 'https://foolishmortal.neocities.org/', redirect: 'https://foolishmortal.neocities.org/', open: 'https://foolishmortal.neocities.org/assets/tin_open.png', closed: 'https://foolishmortal.neocities.org/assets/tin_closed.png'},
+{name: 'ramen/koen', link: 'https://korenara.neocities.org', redirect: 'javascript:void(0)', open: 'https://korenara.neocities.org/images/tin-open-horizontal.png', closed: 'https://korenara.neocities.org/images/tin-closed-horizontal.png'},
+{name: 'Mizuki', link: 'https://dolly.baby', redirect: 'javascript:void(0)', open: 'https://dolly.baby/images/buttons/altoidopen', closed: 'https://dolly.baby/images/buttons/altoidclosed'},
+{name: 'Isomorphie', link: 'https://isomorphie.neocities.org/', redirect: 'javascript:void(0)', open: 'https://isomorphie.neocities.org/pics/webring/open.PNG', closed: 'https://isomorphie.neocities.org/pics/webring/closed.PNG'},
+{name: 'Jello', link: 'https://jello01000101.neocities.org/', redirect: 'javascript:void(0)', open: 'https://file.garden/Z7xIJSbOXhtckiPg/tin-open-horizontal_parent.png', closed: 'https://file.garden/Z7xIJSbOXhtckiPg/tin-closed-horizontal_parent.png'},
+{name: 'Gaby', link: 'https://nutritionalyeest.neocities.org/webrings.html', redirect: 'javascript:void(0)', open: 'https://nutritionalyeest.neocities.org/images/gaby_altoid_open.png', closed: 'https://nutritionalyeest.neocities.org/images/altoid_closed_png.png'},
+{name: 'Flynn', link: 'https://floof192.nekoweb.org/', redirect: 'javascript:void(0)', open: 'https://floof192.nekoweb.org/images/FloofTinOpen.png', closed: 'https://floof192.nekoweb.org/images/FloofTinClosed.png'},
+{name: 'sid', link: 'https://cherrycomet.neocities.org', redirect: 'javascript:void(0)', open: 'https://cherrycomet.neocities.org/images/webrings/open.png', closed: 'https://cherrycomet.neocities.org/images/webrings/closed.png'},
+{name: `Jack (jwb; King of R'lyeh)`, link: 'https://king-of-rlyeh.neocities.org/' , redirect: 'javascript:void(0)', open: 'https://king-of-rlyeh.neocities.org/img/tin-open-horizontal-jwb.png', closed: 'https://king-of-rlyeh.neocities.org/img/tin-closed-horizontal-jwb.png'},
+{name: 'Jules', link: 'https://undercovervampire.neocities.org/', redirect: 'javascript:void(0)', open: 'https://undercovervampire.neocities.org/img/graphics/altoids_open.png', closed: 'https://undercovervampire.neocities.org/img/graphics/altoids_closed.png'},
+{name: 'stéffani', link: 'https://biblioteti.nekoweb.org/', redirect: 'javascript:void(0)', open: 'https://biblioteti.nekoweb.org/assets/tinopen.gif', closed: 'https://biblioteti.nekoweb.org/assets/tinclose-removebg-preview.png'},
+{name: 'K', link: 'bearbitezz.noecities.org', redirect: 'javascript:void(0)', open: 'https://bearbytezz.neocities.org/open.png', closed: 'https://bearbytezz.neocities.org/closed.png'},
+{name: 'melli', link: 'https://mellimallows.neocities.org/', redirect: 'javascript:void(0)', open: 'https://64.media.tumblr.com/67800c2c8fe4f1458a75840dc6853deb/817c2074fc9fef3a-48/s1280x1920/31c90f982be64d7986e062a0bb48148327250852.pnj', closed: 'https://64.media.tumblr.com/b2e23e440f04043fa8b3e26c3982a310/817c2074fc9fef3a-f9/s1280x1920/9ce69c3ebfac82cb670685555d808997ccee8a0e.pnj'}
+];
+
+//the name of the ring
+var ringName = 'WIMSE webring';
+
+/* the unique ID of the widget. two things to note:
+ 1) make sure there are no spaces in it - use dashes or underscores if you must
+ 2) remember to change 'webringid' in the widget code you give out and all instances of '#webringid' in the css file to match this value!*/
+var ringID = 'mbr';
+
+//should the widget include a link to an index page?
+var useIndex = false;
+//the full URL of the index page. if you're not using one, you don't have to specify anything here
+var indexPage = 'upcoming.html';
+
+//should the widget include a random button?
+var useRandom = true;

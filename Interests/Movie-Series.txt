@@ -1,0 +1,44 @@
+Movie/Series
+	1.	breaking bad 
+	2.	bladerunner 2049
+	3.	fight club
+	4.	better call saul
+	5.	dead poet society
+	6.	twilight
+	7.	the son
+	8.	bojack
+	9.	The Boys
+	10.	Flipped
+	11.	Pride And Projudice 
+	12.	Bkack Swan
+	13.	Ironman
+	14.	City of Angel
+	15.	Kindom of Heaven
+	16.	Drive
+	17.	Mile and Kicks
+	18.	Oppenheimer
+	19.	Dairy of a Wimpy Kid
+	20.	The Dark Knight 
+	21.	La La Land
+	22.	The Notebook -meh
+	23.	Chernobyl
+	24.	Invinsible
+	25.	Dexter
+	26.	Detachedment
+	27.	Taxi Driver
+	28.	Donnie Darko
+	29.	Mr.Robot
+	30.	A walk to remember
+	31.	Jocker
+	32.	Spiderman : Across the spiderverse
+	33.	Inglourious Basterds
+	34.	Supernatural
+	35.	Iris
+	36.	Arcane
+	37.	Whiplash
+	38.	Resident Evil
+	39.	Devil wears Prada
+	40.	Tom and Jerry Meet Sherlock Holmes
+	41.	
+	42.	Weapons
+	43.	Inception

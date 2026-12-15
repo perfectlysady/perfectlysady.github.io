@@ -1,0 +1,117 @@
+// onionring.js is made up of four files - onionring-widget.js (this one!), onionring-index.js, onionring-variables.js and onionring.css
+// it's licensed under the cooperative non-violent license (CNPL) v4+ (https://thufie.lain.haus/NPL.html)
+// it was originally made by joey + mord of allium (蒜) house, last updated 2020-11-24
+
+// === ONIONRING-WIDGET ===
+//this file contains the code which builds the widget shown on each page in the ring. ctrl+f 'EDIT THIS' if you're looking to change the actual html of the widget
+
+var tag = document.getElementById(ringID); //find the widget on the page
+
+thisSite = window.location.href; //get the url of the site we're currently on
+thisWIMSEIndex = null;
+
+// go through the site list to see if this site is on it and find its position
+for (i = 0; i < WIMSEsites.length; i++) {
+  if (thisSite.startsWith(WIMSEsites[i].link)) { //we use startswith so this will match any subdirectory, users can put the widget on multiple pages
+    thisWIMSEIndex = i;
+    break; //when we've found the site, we don't need to search any more, so stop the loop
+  }
+}
+
+function WIMSErandomSite() {
+  otherWIMSESites = WIMSEsites.slice(); //create a copy of the sites list
+  otherWIMSESites.splice(thisWIMSEIndex, 1); //remove the current site so we don't just land on it again
+  randomIndex = Math.floor(Math.random() * otherWIMSESites.length);
+  location.href = otherWIMSESites[randomIndex].link;
+}
+
+//if we didn't find the site in the list, the widget displays a warning instead
+if (thisWIMSEIndex == null) {
+  tag.insertAdjacentHTML('afterbegin', `
+<table>
+  <tr>
+    <td>This site is waiting to be part of the ${ringName}!</td>
+  </tr>
+</table>
+  `);
+}
+else {
+  //find the 'next' and 'previous' sites in the ring. this code looks complex
+  //because it's using a shorthand version of an if-else statement to make sure
+  //the first and last sites in the ring join together correctly
+  previousIndex = (thisWIMSEIndex-1 < 0) ? WIMSEsites.length-1 : thisWIMSEIndex-1;
+  nextIndex = (thisWIMSEIndex+1 >= WIMSEsites.length) ? 0 : thisWIMSEIndex+1;
+
+  indexText = ""
+  //if you've chosen to include an index, this builds the link to that
+  if (useIndex) {
+    indexText = `<a href='${indexPage}'>index</a> | `;
+  }
+
+  randomText = "Let me see more"
+  //if you've chosen to include a random button, this builds the link that does that
+  if (useRandom) {
+    randomText = `<a href='javascript:void(0)' onclick='WIMSErandomSite()'>Random </a> `;
+  }
+
+
+
+  //this is the code that displays the widget - EDIT THIS if you want to change the structure
+  tag.insertAdjacentHTML('afterbegin', `
+  
+    <div id="mbr-container" >
+   
+	<img id="the-tin" title="the WIMSE webring" src= ""/ >
+     </div>
+     
+     <div id="webring-buttons">
+    
+      
+    
+      
+      <div class='webring-links' style="display: flex !important;">
+      
+      <a class='webring-prev' href='${WIMSEsites[previousIndex].link}'>← </a>
+      <div>
+       ${randomText} <br/>
+         <a href='https://plumeslegumes.neocities.org/WIMSE'>What is this?</a>
+      </div>
+       
+         
+         <a class='webring-next' href='${WIMSEsites[nextIndex].link}'> →</a> <br/>
+         </div>
+      
+      
+
+
+ 
+ </div>
+ 
+
+  `);
+const wimseID = document.getElementById('the-tin');
+
+wimseID.src = WIMSEsites[thisWIMSEIndex].closed;
+
+
+wimseID.addEventListener("mouseover", function(){
+    wimseID.src = WIMSEsites[thisWIMSEIndex].open
+ 
+} );
+wimseID.title = WIMSEsites[thisWIMSEIndex].name + "'s tin case"
+wimseID.addEventListener("mouseout", function(){
+  
+  wimseID.src = WIMSEsites[thisWIMSEIndex].closed
+
+});
+wimseID.addEventListener("click", function(){ window.location.href = WIMSEsites[thisWIMSEIndex].redirect
+
+
+});
+
+
+
+
+
+
+}

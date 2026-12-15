@@ -1,52 +1,84 @@
-// Lanyard needs the Discord ID as a STRING: as a bare number it is too big for JS and gets rounded to a different ID.
 const DISCORD_ID = "1534471119053131810";
-const container = document.getElementById("spotify-content");
-let lastKey = null;
+const spotify = document.getElementById("spotify-content");
+let lastTrack = null;
 
-const esc = (s) =>
-  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
-// Only touch the DOM when something changed, so the cover art doesn't reload every poll.
-function show(html, key) {
-  if (!container || key === lastKey) return;
-  lastKey = key;
-  container.innerHTML = html;
-}
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const showSpotify = (html, key) => {
+  if (!spotify || key === lastTrack) return;
+  lastTrack = key;
+  spotify.innerHTML = html;
+};
 
 async function updateSpotify() {
-  if (!container) return;
+  if (!spotify) return;
   try {
-    const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`);
-    const json = await res.json();
-
-    if (!json.success) {
-      console.warn("Lanyard error:", json.error);
-      show(`<span>Unable to load Spotify status</span>`, "error");
-      return;
-    }
+    const json = await (await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`)).json();
+    if (!json.success) return showSpotify("<span>Unable to load Spotify status</span>", "error");
 
     const sp = json.data.listening_to_spotify ? json.data.spotify : null;
-    if (!sp) {
-      show(`<span>Not playing anything right now</span>`, "idle");
-      return;
-    }
+    if (!sp) return showSpotify("<span>Not playing anything right now</span>", "idle");
 
-    const { song, artist, album_art_url, track_id } = sp;
-    show(
-      `
-      ${album_art_url ? `<img src="${esc(album_art_url)}" alt="${esc(song)} cover" />` : ""}
+    showSpotify(`
+      ${sp.album_art_url ? `<img src="${esc(sp.album_art_url)}" alt="${esc(sp.song)} cover">` : ""}
       <div class="retro-spotify-info">
-        <a href="https://open.spotify.com/track/${esc(track_id)}" target="_blank" rel="noopener noreferrer" class="retro-spotify-track">${esc(song)}</a>
-        <span class="retro-spotify-artist">${esc(artist)}</span>
+        <a href="https://open.spotify.com/track/${esc(sp.track_id)}" target="_blank" rel="noopener noreferrer" class="retro-spotify-track">${esc(sp.song)}</a>
+        <span class="retro-spotify-artist">${esc(sp.artist)}</span>
       </div>
-    `,
-      track_id
-    );
+    `, sp.track_id);
   } catch (err) {
-    console.warn("Spotify widget error:", err);
-    show(`<span>Unable to load Spotify status</span>`, "error");
+    showSpotify("<span>Unable to load Spotify status</span>", "error");
   }
 }
 
 updateSpotify();
-setInterval(updateSpotify, 15000); // refresh every 15 seconds
+setInterval(updateSpotify, 15000);
+
+// Pixel figure click line
+const fig = document.getElementById("fig");
+const say = document.getElementById("say");
+const lines = ["yo", "hey homie", "you found me", "what's up", "check the repos", "one piece > everything", "got a manga rec?"];
+let sayTimer;
+if (fig && say) {
+  fig.addEventListener("click", () => {
+    say.textContent = lines[Math.floor(Math.random() * lines.length)];
+    say.hidden = false;
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(() => (say.hidden = true), 1800);
+  });
+}
+
+// Theme toggle
+const root = document.documentElement;
+const lamp = document.getElementById("lamp");
+const themeMeta = document.getElementById("theme-color");
+function applyTheme(theme, persist) {
+  const dark = theme === "dark";
+  root.dataset.theme = dark ? "dark" : "light";
+  if (lamp) {
+    lamp.setAttribute("aria-pressed", String(dark));
+    lamp.setAttribute("aria-label", dark ? "Turn on the lights" : "Turn off the lights");
+  }
+  if (themeMeta) themeMeta.content = dark ? "#050505" : "#ffffff";
+  if (persist) try { localStorage.setItem("shady-theme", theme); } catch (e) {}
+}
+applyTheme(root.dataset.theme === "dark" ? "dark" : "light", false);
+if (lamp) lamp.addEventListener("click", () => applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true));
+
+// Interest tabs
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+function selectTab(tab, focus) {
+  tabs.forEach((t) => { const on = t === tab; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
+  panels.forEach((p) => { const on = p.id === tab.getAttribute("aria-controls"); p.hidden = !on; p.classList.toggle("is-active", on); });
+  if (focus) tab.focus();
+}
+tabs.forEach((tab, i) => {
+  tab.addEventListener("click", () => selectTab(tab, false));
+  tab.addEventListener("keydown", (e) => {
+    const map = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 };
+    if (!(e.key in map)) return;
+    e.preventDefault();
+    selectTab(tabs[map[e.key]], true);
+  });
+});
+
